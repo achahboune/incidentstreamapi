@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+    --primary:#0066cc;
+    --bg:#f9f9f9;
+    --text:#333;
+    --radius:8px;
+}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+header{
+    background:var(--primary);
+    color:#fff;
+    padding:1.5rem 2rem;
+    text-align:center;
+}
+header h1{
+    margin:0;
+    font-size:2rem;
+}
+section{
+    max-width:1200px;
+    margin:2rem auto;
+    padding:0 1rem;
+}
+#demo{
+    background:#fff;
+    border-radius:var(--radius);
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    padding:1.5rem;
+}
+button{
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    border-radius:var(--radius);
+    padding:0.6rem 1.2rem;
+    cursor:pointer;
+    font-size:1rem;
+}
+button:hover{
+    background:#0055aa;
+}
+#incident-list{
+    margin-top:1rem;
+    list-style:none;
+    padding:0;
+}
+#incident-list li{
+    border-bottom:1px solid #e0e0e0;
+    padding:0.8rem 0;
+}
+#incident-list li:last-child{
+    border:none;
+}
+@media (max-width:600px){
+    header h1{font-size:1.5rem;}
+}
+</style>
+<title>Incident Data API – Real‑time aggregation, webhooks &amp; maps</title>
+<meta name="description" content="IncidentStreamAPI aggregates public incident reports in real time, delivering webhook alerts and interactive GeoJSON maps for security and logistics apps.">
+<meta property="og:title" content="Incident Data API – Real‑time aggregation, webhooks &amp; maps">
+<meta property="og:description" content="IncidentStreamAPI aggregates public incident reports in real time, delivering webhook alerts and interactive GeoJSON maps for security and logistics apps.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Incident Data API – Real‑time aggregation, webhooks &amp; maps">
+<meta name="twitter:description" content="IncidentStreamAPI aggregates public incident reports in real time, delivering webhook alerts and interactive GeoJSON maps for security and logistics apps.">
+<link rel="canonical" href="https://achahboune.github.io/incidentstreamapi/">
+<meta property="og:url" content="https://achahboune.github.io/incidentstreamapi/">
+</head>
+<body>
+<header>
+    <h1>IncidentStreamAPI</h1>
+</header>
+<section>
+    <div id="demo">
+        <p>Explore real‑time incident data (mocked for demo). Click the button to load recent incidents.</p>
+        <button id="loadBtn">Load Incidents</button>
+        <ul id="incident-list"></ul>
+    </div>
+</section>
+<script>
+const mockIncidents = [
+    {id:1, type:"Accident", location:"Paris, France", time:"2024-11-20 08:15"},
+    {id:2, type:"Flood", location:"Bangkok, Thailand", time:"2024-11-20 07:42"},
+    {id:3, type:"Fire", location:"Los Angeles, USA", time:"2024-11-20 06:30"},
+    {id:4, type:"Road Closure", location:"Berlin, Germany", time:"2024-11-20 05:55"},
+    {id:5, type:"Earthquake", location:"Tokyo, Japan", time:"2024-11-20 04:20"}
+];
+
+document.getElementById('loadBtn').addEventListener('click', () => {
+    const list = document.getElementById('incident-list');
+    list.innerHTML = '';
+    mockIncidents.forEach(inc => {
+        const li = document.createElement('li');
+        li.textContent = `${inc.time} – ${inc.type} at ${inc.location}`;
+        list.appendChild(li);
+    });
+});
+</script>
+</body>
+</html>
